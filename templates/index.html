@@ -1,0 +1,370 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section mb-5 position-relative overflow-hidden animate-fade-up">
+
+    <div class="hero-glow-backdrop"></div>
+
+    <div class="row align-items-center g-5 position-relative">
+
+        <div class="col-lg-7 text-center text-lg-start">
+
+            <div class="hero-content-wrapper">
+
+                <span class="premium-hero-badge mb-3 d-inline-block">
+                    <i class="fas fa-star text-accent me-1"></i>
+                    Smart Library Core
+                </span>
+
+                <h1 class="hero-main-title mb-3 fw-bold">
+
+                    Next Generation
+
+                    <span class="text-gradient d-block d-sm-inline">
+                        Library Management System
+                    </span>
+
+                </h1>
+
+                <p class="hero-subtitle mb-4">
+
+                    Streamline inventory management,
+                    track issued books, monitor availability,
+                    and control library operations through a
+                    modern Flask-powered dashboard.
+
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+
+                    <a href="{{ url_for('add_book') }}"
+                       class="btn btn-premium">
+
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Register Book
+
+                    </a>
+
+                    <a href="{{ url_for('books') }}"
+                       class="btn btn-outline-custom">
+
+                        <i class="fas fa-books me-2"></i>
+                        Browse Inventory
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+
+            <div class="hero-floating-art-box">
+
+                <div class="glowing-orbit-ring"></div>
+
+                <i class="fas fa-book-open-reader central-hero-icon text-gradient"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATS SECTION -->
+
+<section class="stats-section mb-5">
+
+    <div class="row g-4">
+
+        <!-- TOTAL BOOKS -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="glass-card stat-metric-card h-100 d-flex align-items-center gap-4">
+
+                <div class="metric-icon-box total-books-glow">
+
+                    <i class="fas fa-book"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 class="metric-value mb-0 fw-bold">
+                        {{ total_books }}
+                    </h2>
+
+                    <p class="metric-label mb-0">
+                        Total Books
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AVAILABLE -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="glass-card stat-metric-card h-100 d-flex align-items-center gap-4">
+
+                <div class="metric-icon-box available-books-glow">
+
+                    <i class="fas fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 class="metric-value mb-0 fw-bold">
+                        {{ available_books }}
+                    </h2>
+
+                    <p class="metric-label mb-0">
+                        Available Books
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ISSUED -->
+
+        <div class="col-xl-4 col-md-12">
+
+            <div class="glass-card stat-metric-card h-100 d-flex align-items-center gap-4">
+
+                <div class="metric-icon-box issued-books-glow">
+
+                    <i class="fas fa-book-reader"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 class="metric-value mb-0 fw-bold">
+                        {{ issued_books }}
+                    </h2>
+
+                    <p class="metric-label mb-0">
+                        Issued Books
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUICK ACTIONS -->
+
+<section class="quick-actions-panel mb-5">
+
+    <div class="section-title-block mb-4">
+
+        <h3 class="fw-bold text-gradient-light mb-1">
+            Quick Actions
+        </h3>
+
+        <p class="section-desc text-muted mb-0">
+            Access important library operations instantly.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-xl-3 col-sm-6">
+
+            <a href="{{ url_for('add_book') }}"
+               class="glass-card action-tile-link text-decoration-none d-block h-100">
+
+                <div class="tile-header mb-3">
+
+                    <i class="fas fa-plus action-tile-icon text-primary"></i>
+
+                </div>
+
+                <h5 class="tile-title fw-bold text-white mb-2">
+                    Add Book
+                </h5>
+
+                <p class="tile-text text-muted mb-0 small">
+                    Register a new book into the library.
+                </p>
+
+            </a>
+
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+
+            <a href="{{ url_for('books') }}"
+               class="glass-card action-tile-link text-decoration-none d-block h-100">
+
+                <div class="tile-header mb-3">
+
+                    <i class="fas fa-search action-tile-icon text-info"></i>
+
+                </div>
+
+                <h5 class="tile-title fw-bold text-white mb-2">
+                    Inventory
+                </h5>
+
+                <p class="tile-text text-muted mb-0 small">
+                    View and search all available books.
+                </p>
+
+            </a>
+
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+
+            <a href="{{ url_for('issue_book') }}"
+               class="glass-card action-tile-link text-decoration-none d-block h-100">
+
+                <div class="tile-header mb-3">
+
+                    <i class="fas fa-arrow-right action-tile-icon text-warning"></i>
+
+                </div>
+
+                <h5 class="tile-title fw-bold text-white mb-2">
+                    Issue Book
+                </h5>
+
+                <p class="tile-text text-muted mb-0 small">
+                    Issue books to readers.
+                </p>
+
+            </a>
+
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+
+            <a href="{{ url_for('return_book') }}"
+               class="glass-card action-tile-link text-decoration-none d-block h-100">
+
+                <div class="tile-header mb-3">
+
+                    <i class="fas fa-arrow-left action-tile-icon text-success"></i>
+
+                </div>
+
+                <h5 class="tile-title fw-bold text-white mb-2">
+                    Return Book
+                </h5>
+
+                <p class="tile-text text-muted mb-0 small">
+                    Process returned books.
+                </p>
+
+            </a>
+
+        </div>
+
+        <div class="col-xl-3 col-sm-6">
+
+            <a href="{{ url_for('issued') }}"
+               class="glass-card action-tile-link text-decoration-none d-block h-100">
+
+                <div class="tile-header mb-3">
+
+                    <i class="fas fa-book-reader action-tile-icon text-danger"></i>
+
+                </div>
+
+                <h5 class="tile-title fw-bold text-white mb-2">
+                    Issued Books
+                </h5>
+
+                <p class="tile-text text-muted mb-0 small">
+                    Monitor all active issued books.
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="system-highlights mb-4">
+
+    <div class="glass-card p-5">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <h3 class="fw-bold text-white mb-3">
+                    System Highlights
+                </h3>
+
+                <p class="text-muted mb-4">
+
+                    A modern Flask-based library management
+                    solution built with responsive design,
+                    secure file handling and efficient
+                    inventory management.
+
+                </p>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-3">✅ Smart Inventory Tracking</li>
+
+                    <li class="mb-3">✅ Issue & Return Management</li>
+
+                    <li class="mb-3">✅ Search Functionality</li>
+
+                    <li class="mb-3">✅ Thread-Safe File Operations</li>
+
+                    <li class="mb-3">✅ Modern User Interface</li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+
+                <div class="feature-panel-graphic-box">
+
+                    <i class="fas fa-library text-gradient fs-1"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

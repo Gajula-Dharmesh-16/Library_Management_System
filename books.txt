@@ -1,0 +1,16 @@
+Best Friends Importance|Dharmesh
+Flask Web Development|Miguel Grinberg
+Learning Python|Mark Lutz
+Clean Code|Robert C. Martin
+The Pragmatic Programmer|Andrew Hunt
+Data Structures and Algorithms|Narasimha Karumanchi
+Introduction to Machine Learning|Ethem Alpaydin
+Artificial Intelligence Basics|Tom Taulli
+Computer Networks|Andrew S. Tanenbaum
+Operating System Concepts|Abraham Silberschatz
+Database System Concepts|Henry Korth
+Java Programming|Herbert Schildt
+C Programming Language|Dennis Ritchie
+C++ Primer|Stanley Lippman
+JavaScript: The Good Parts|Douglas Crockford
+Python Programming|John Smith

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Issued Books{% endblock %}
+
+{% block content %}
+
+<div class="glass-card p-4 mb-4">
+    <h2 class="fw-bold text-gradient">
+        Issued Books
+    </h2>
+
+    <p class="text-muted">
+        List of currently issued books.
+    </p>
+</div>
+
+<div class="glass-card p-4">
+
+    {% if books %}
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <h5>No issued books found.</h5>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

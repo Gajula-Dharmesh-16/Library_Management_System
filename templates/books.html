@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}
+Library Inventory
+{% endblock %}
+
+{% block content %}
+
+<!-- Inventory Header -->
+
+<div class="glass-card p-4 mb-4 animate-fade-up">
+
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+    <div>
+        <h2 class="fw-bold mb-1 text-gradient">
+            Library Inventory
+        </h2>
+
+        <p class="text-muted mb-0">
+            Browse, search and manage all available books.
+        </p>
+    </div>
+
+    <a href="{{ url_for('add_book') }}"
+       class="btn btn-premium">
+
+        <i class="fas fa-plus-circle me-2"></i>
+        Add Book
+
+    </a>
+
+</div>
+
+
+</div>
+
+<!-- Search Section -->
+
+<div class="glass-card p-4 mb-4 animate-fade-up">
+
+
+<form method="GET"
+      action="{{ url_for('books') }}">
+
+    <div class="row g-2 align-items-center">
+
+        <div class="col-md-9 col-sm-8">
+
+            <div class="inventory-search-wrapper">
+
+                <input
+                    type="text"
+                    name="query"
+                    class="form-control premium-input"
+                    placeholder="Search by title or author..."
+                    value="{{ query if query else '' }}">
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 col-sm-4">
+
+            <button type="submit"
+                    class="btn btn-premium w-100">
+
+                <i class="fas fa-search me-2"></i>
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+</div>
+
+<!-- Books Grid -->
+
+<div class="row g-4 animate-fade-up">
+
+
+{% if books %}
+
+    {% for book in books %}
+
+    <div class="col-xl-4 col-lg-6">
+
+        <div class="glass-card p-4 h-100 structural-asset-card">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+
+                <div class="asset-card-icon-box total-books-glow">
+
+                    <i class="fas fa-book"></i>
+
+                </div>
+
+                <span class="premium-status-pill bg-success-glow">
+
+                    <i class="fas fa-check-circle me-1"></i>
+                    Available
+
+                </span>
+
+            </div>
+
+            <h5 class="fw-bold text-white mb-2 line-clamp-2"
+                title="{{ book.title }}">
+
+                {{ book.title }}
+
+            </h5>
+
+            <p class="text-muted mb-0">
+
+                <i class="fas fa-user-edit me-2 text-accent"></i>
+
+                {{ book.author }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <!-- Empty State -->
+
+    <div class="col-12">
+
+        <div class="glass-card p-5 text-center inventory-empty-state">
+
+            <div class="mb-4">
+
+                <i class="fas fa-book-open fa-4x text-muted"></i>
+
+            </div>
+
+            <h4 class="fw-bold text-white mb-3">
+
+                No Books Found
+
+            </h4>
+
+            <p class="text-muted max-width-500 mx-auto mb-4">
+
+                No books matched your search query.
+                Try a different keyword or add a new book
+                to the library inventory.
+
+            </p>
+
+            <a href="{{ url_for('books') }}"
+               class="btn btn-outline-custom">
+
+                <i class="fas fa-rotate-left me-2"></i>
+                Reset Search
+
+            </a>
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}
